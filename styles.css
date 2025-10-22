@@ -1,0 +1,568 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(135deg, #c0392b 0%, #e74c3c 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.header {
+    background: linear-gradient(135deg, #8b0000 0%, #dc143c 100%);
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.logo {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.header h2 {
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 5px;
+    opacity: 0.9;
+}
+
+.header h3 {
+    font-size: 1.2rem;
+    font-weight: 300;
+    opacity: 0.8;
+}
+
+.polo-selection {
+    padding: 30px;
+    background: #f8f9fa;
+    border-bottom: 2px solid #e9ecef;
+}
+
+.polo-selection h3 {
+    font-size: 1.3rem;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.polo-options {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.polo-option {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    padding: 15px 25px;
+    background: white;
+    border: 2px solid #e9ecef;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    color: #2c3e50;
+}
+
+.polo-option:hover {
+    border-color: #dc143c;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(220, 20, 60, 0.2);
+}
+
+.polo-option input[type="radio"] {
+    margin-right: 10px;
+    transform: scale(1.2);
+}
+
+.polo-option input[type="radio"]:checked + span {
+    color: #dc143c;
+    font-weight: 600;
+}
+
+.responsible-field {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.responsible-field label {
+    display: block;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.responsible-field input {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px 15px;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    background: white;
+    text-align: center;
+}
+
+.responsible-field input:focus {
+    outline: none;
+    border-color: #dc143c;
+    box-shadow: 0 0 0 3px rgba(220, 20, 60, 0.1);
+}
+
+.counting-section {
+    padding: 30px;
+}
+
+.section {
+    margin-bottom: 40px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 25px;
+    border-left: 5px solid #dc143c;
+}
+
+.section h3 {
+    color: #2c3e50;
+    font-size: 1.4rem;
+    margin-bottom: 25px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.age-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.age-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.age-group label {
+    font-weight: 500;
+    color: #2c3e50;
+    font-size: 1rem;
+}
+
+.age-group input {
+    padding: 12px 15px;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.age-group input:focus {
+    outline: none;
+    border-color: #dc143c;
+    box-shadow: 0 0 0 3px rgba(220, 20, 60, 0.1);
+}
+
+.age-group input[readonly] {
+    background: #e9ecef;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.age-group.total {
+    background: #ffe6e6;
+    padding: 15px;
+    border-radius: 8px;
+    border: 2px solid #dc143c;
+}
+
+.age-group.total label {
+    color: #8b0000;
+    font-weight: 600;
+}
+
+.age-group.total input {
+    background: #dc143c;
+    color: white;
+    border-color: #8b0000;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.final-total {
+    background: linear-gradient(135deg, #8b0000 0%, #dc143c 100%);
+    color: white;
+    border-left-color: #8b0000;
+}
+
+.final-total h3 {
+    color: white;
+}
+
+.total-final {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.total-final label {
+    color: white;
+    font-weight: 600;
+}
+
+.total-final input {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border-color: rgba(255, 255, 255, 0.3);
+    font-weight: 700;
+    font-size: 1.3rem;
+}
+
+.actions {
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    background: #f8f9fa;
+    border-top: 2px solid #e9ecef;
+}
+
+.btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #dc143c 0%, #8b0000 100%);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(220, 20, 60, 0.4);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%);
+    color: white;
+}
+
+.btn-secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(149, 165, 166, 0.4);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+    color: white;
+}
+
+.btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(39, 174, 96, 0.4);
+}
+
+/* Otimizações para tablets */
+@media (max-width: 1024px) {
+    .container {
+        margin: 15px;
+    }
+    
+    .age-groups {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+}
+
+/* Otimizações para celulares */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    .container {
+        margin: 5px;
+        border-radius: 10px;
+    }
+    
+    .header {
+        padding: 20px 15px;
+    }
+    
+    .header h1 {
+        font-size: 1.8rem;
+        line-height: 1.2;
+    }
+    
+    .header h2 {
+        font-size: 1.2rem;
+    }
+    
+    .header h3 {
+        font-size: 1rem;
+    }
+    
+    .logo-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .logo {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .polo-selection {
+        padding: 20px 15px;
+    }
+    
+    .polo-selection h3 {
+        font-size: 1.1rem;
+        margin-bottom: 15px;
+    }
+    
+    .polo-options {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    .polo-option {
+        width: 100%;
+        max-width: 300px;
+        padding: 12px 20px;
+        font-size: 0.95rem;
+    }
+    
+    .responsible-field {
+        margin-top: 20px;
+    }
+    
+    .responsible-field input {
+        max-width: 100%;
+        font-size: 1rem;
+    }
+    
+    .counting-section {
+        padding: 20px 15px;
+    }
+    
+    .section {
+        margin-bottom: 25px;
+        padding: 20px 15px;
+    }
+    
+    .section h3 {
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+    }
+    
+    .age-groups {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .age-group {
+        gap: 6px;
+    }
+    
+    .age-group label {
+        font-size: 0.95rem;
+    }
+    
+    .age-group input {
+        padding: 15px 12px;
+        font-size: 1.1rem;
+        min-height: 50px;
+        border-radius: 10px;
+    }
+    
+    .age-group.total {
+        padding: 12px;
+    }
+    
+    .age-group.total input {
+        font-size: 1.1rem;
+    }
+    
+    .final-total {
+        padding: 20px 15px;
+    }
+    
+    .final-total h3 {
+        font-size: 1.2rem;
+    }
+    
+    .total-final input {
+        font-size: 1.2rem;
+    }
+    
+    .actions {
+        padding: 20px 15px;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    .btn {
+        width: 100%;
+        max-width: 300px;
+        padding: 15px 20px;
+        font-size: 1rem;
+        min-height: 50px;
+    }
+}
+
+/* Otimizações para celulares pequenos */
+@media (max-width: 480px) {
+    body {
+        padding: 5px;
+    }
+    
+    .container {
+        margin: 0;
+        border-radius: 0;
+    }
+    
+    .header {
+        padding: 15px 10px;
+    }
+    
+    .header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .header h2 {
+        font-size: 1rem;
+    }
+    
+    .header h3 {
+        font-size: 0.9rem;
+    }
+    
+    .logo {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .polo-selection {
+        padding: 15px 10px;
+    }
+    
+    .polo-option {
+        padding: 10px 15px;
+        font-size: 0.9rem;
+    }
+    
+    .counting-section {
+        padding: 15px 10px;
+    }
+    
+    .section {
+        padding: 15px 10px;
+        margin-bottom: 20px;
+    }
+    
+    .section h3 {
+        font-size: 1.1rem;
+        margin-bottom: 15px;
+    }
+    
+    .age-group input {
+        padding: 12px 10px;
+        font-size: 1rem;
+        min-height: 45px;
+    }
+    
+    .actions {
+        padding: 15px 10px;
+    }
+    
+    .btn {
+        padding: 12px 15px;
+        font-size: 0.95rem;
+        min-height: 45px;
+    }
+}
+
+/* Melhorias para touch em dispositivos móveis */
+@media (hover: none) and (pointer: coarse) {
+    .polo-option {
+        padding: 15px 20px;
+        min-height: 50px;
+    }
+    
+    .age-group input {
+        min-height: 50px;
+        font-size: 1.1rem;
+    }
+    
+    .btn {
+        min-height: 50px;
+        padding: 15px 20px;
+    }
+    
+    .responsible-field input {
+        min-height: 50px;
+        font-size: 1.1rem;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+        padding: 0;
+    }
+    
+    .container {
+        box-shadow: none;
+        border-radius: 0;
+    }
+    
+    .actions {
+        display: none;
+    }
+    
+    .polo-selection {
+        background: white;
+    }
+}
